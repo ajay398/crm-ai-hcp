@@ -10,6 +10,9 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import App from "./App";
 import theme from "./theme/theme";
 
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 const queryClient = new QueryClient();
 
 ReactDOM.createRoot(
@@ -30,6 +33,11 @@ ReactDOM.createRoot(
       </ThemeProvider>
 
     </QueryClientProvider>
+    
+    <ToastContainer
+      position="top-right"
+      autoClose={3000}
+    />
 
   </React.StrictMode>
 );

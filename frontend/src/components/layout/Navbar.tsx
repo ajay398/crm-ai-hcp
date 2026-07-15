@@ -6,8 +6,11 @@ import {
 
 const Navbar = () => {
   return (
-    <AppBar position="fixed">
-
+    <AppBar
+      position="fixed"
+      color="inherit"
+      elevation={1}
+    >
       <Toolbar>
 
         <Typography
@@ -17,12 +20,7 @@ const Navbar = () => {
           CRM AI HCP
         </Typography>
 
-        <Typography>
-          Welcome, Ajay
-        </Typography>
-
       </Toolbar>
-
     </AppBar>
   );
 };

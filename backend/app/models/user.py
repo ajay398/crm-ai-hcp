@@ -3,6 +3,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database.database import Base
 from app.models.base_model import BaseModelMixin
+from app.enums import UserRole
 
 
 class User(Base, BaseModelMixin):
@@ -22,14 +23,11 @@ class User(Base, BaseModelMixin):
 
     password_hash: Mapped[str] = mapped_column(String(255))
 
-    role: Mapped[str] = mapped_column(
-        Enum(
-            "ADMIN",
-            "MANAGER",
-            "SALES_REP",
-            name="user_roles",
-        )
-    )
+    role: Mapped[UserRole] = mapped_column(
+    Enum(UserRole),
+    default=UserRole.SALES_REP,
+    nullable=False,
+)
 
     is_active: Mapped[bool] = mapped_column(
         Boolean,

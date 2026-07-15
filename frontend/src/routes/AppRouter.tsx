@@ -1,31 +1,31 @@
 import {
-  BrowserRouter,
-  Routes,
-  Route,
+    BrowserRouter,
+    Routes,
+    Route,
 } from "react-router-dom";
 
 import DashboardLayout from "../layouts/DashboardLayout";
-import DashboardPage from "../pages/dashboard/DashboardPage";
+import InteractionPage from "../pages/interaction/InteractionPage";
 
 const AppRouter = () => {
-  return (
-    <BrowserRouter>
+    return (
+        <BrowserRouter>
 
-      <Routes>
+            <Routes>
 
-        <Route element={<DashboardLayout />}>
+                <Route element={<DashboardLayout />}>
 
-          <Route
-            path="/"
-            element={<DashboardPage />}
-          />
+                    <Route
+                        path="/"
+                        element={<InteractionPage />}
+                    />
 
-        </Route>
+                </Route>
 
-      </Routes>
+            </Routes>
 
-    </BrowserRouter>
-  );
+        </BrowserRouter>
+    );
 };
 
 export default AppRouter;
